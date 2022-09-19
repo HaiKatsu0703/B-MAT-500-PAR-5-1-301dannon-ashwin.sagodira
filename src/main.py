@@ -7,8 +7,11 @@
 ##
 
 import sys
+from src.error_handling import *
 
 def main(argv):
+    if (check_argument(len(argv), argv) == 84):
+        exit(84)
     return 0
 
 if (__name__ == "__main__"):
