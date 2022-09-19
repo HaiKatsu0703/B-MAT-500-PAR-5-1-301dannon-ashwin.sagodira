@@ -29,6 +29,7 @@ def swap(row, i):
 
 def bubble_sort(row):
     count = 0
+    op = 0
     tmp = 0
     i = 0
     
@@ -36,10 +37,12 @@ def bubble_sort(row):
         if (row[i] > row[i + 1]):
             swap(row, i)
             count += 1
+            op+=1
         i += 1
         if (count != 0 and i == len(row) - 1):
             i = 0
-            count = 0 
+            count = 0
+            op += 1
     return row
 
 def quick_sort():
