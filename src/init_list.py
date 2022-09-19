@@ -27,11 +27,17 @@ def create_list(filepath):
     file = open(filepath)
     tmp_row = []
     row = []
-    tmp_row = check_line(file, tmp_row)
+    new = ""
 
+    tmp_row = check_line(file, tmp_row)
+    
     for i in range (len(tmp_row[0])):
         if tmp_row[0][i] != ' ':
-            row.append(tmp_row[0][i])
-
+            new += tmp_row[0][i]
+        else:
+            new += " "
+    test = new.split(" ")
+    for i in range (len(test)):
+        row.append(test[i])
     check_list(row)
     return row
