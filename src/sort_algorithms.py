@@ -21,8 +21,26 @@ def selection_sort(lst: list[int]) -> list[int] and int:
 def insertion_sort():
     pass
 
-def bubble_sort():
-    pass
+def swap(row, i):
+    tmp = row[i]
+    row[i] = row[i + 1]
+    row[i + 1] = tmp
+    return row
+
+def bubble_sort(row):
+    count = 0
+    tmp = 0
+    i = 0
+    
+    while i != (len(row) - 1):
+        if (row[i] > row[i + 1]):
+            swap(row, i)
+            count += 1
+        i += 1
+        if (count != 0 and i == len(row) - 1):
+            i = 0
+            count = 0 
+    return row
 
 def quick_sort():
     pass

@@ -16,10 +16,6 @@ def main(argv):
     try:
         error_management(len(argv), argv)
         row = create_list(argv[1])
-        temp_list = [1, 3, 2]
-        # print("debug1")
-        lst_sorted = selection_sort(temp_list)
-        # print(lst_sorted)
     except FileNotFoundError:
         print("Invalid argument")
         sys.exit(84)
