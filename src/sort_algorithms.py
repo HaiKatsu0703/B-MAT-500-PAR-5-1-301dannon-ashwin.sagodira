@@ -15,7 +15,7 @@ def selection_sort(lst: list[int]) -> list[int] and int:
         tmp = lst[index_min]
         lst[index_min] = lst[i]
         lst[i] = tmp
-        print("debug")
+        # print("debug")
     return lst
 
 def insertion_sort():
