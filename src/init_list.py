@@ -1,0 +1,37 @@
+##
+## EPITECH PROJECT, 2022
+## B-MAT-500-PAR-5-1-301dannon-ashwin.sagodira
+## File description:
+## init_list
+##
+
+import sys
+
+def check_list(row):
+    for i in range (len(row)):
+        for y in range (len(row[i])):
+            if row[i][y].isdigit() == False:
+                print("Not a number")
+                sys.exit(84)
+    return 0
+
+def check_line(file, tmp_row):
+    count = 1
+    for i in file:
+        tmp_row.append(i)
+        count += 1
+    return tmp_row
+    
+
+def create_list(filepath):
+    file = open(filepath)
+    tmp_row = []
+    row = []
+    tmp_row = check_line(file, tmp_row)
+
+    for i in range (len(tmp_row[0])):
+        if tmp_row[0][i] != ' ':
+            row.append(tmp_row[0][i])
+
+    check_list(row)
+    return row

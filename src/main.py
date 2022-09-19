@@ -9,15 +9,20 @@
 import sys
 from src.error_handling import *
 from src.sort_algorithms import *
+from src.init_list import *
 
 def main(argv):
-    if (check_argument(len(argv), argv) == 84):
-        exit(84)
-    temp_list = [1, 3, 2]
-    # print("debug1")
-    lst_sorted = selection_sort(temp_list)
-    # print(lst_sorted)
-    return 0
+    row = []
+    try:
+        error_management(len(argv), argv)
+        row = create_list(argv[1])
+        temp_list = [1, 3, 2]
+        # print("debug1")
+        lst_sorted = selection_sort(temp_list)
+        # print(lst_sorted)
+    except FileNotFoundError:
+        print("Invalid argument")
+        sys.exit(84)
 
 if (__name__ == "__main__"):
     main(sys.argv)
