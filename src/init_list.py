@@ -10,7 +10,7 @@ import sys
 def check_list(row):
     for i in range (len(row)):
         for y in range (len(row[i])):
-            if row[i][y].isdigit() == False:
+            if row[i][y].isdigit() == False and row[i][y] != '-' and row[i][y] != '.':
                 print("Not a number")
                 sys.exit(84)
     return 0
