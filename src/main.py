@@ -22,6 +22,8 @@ def main(argv):
         print(lst_sorted)
         lst_sorted = insertion_sort(temp_list)
         print(lst_sorted)
+        lst_sorted = quick_sort(temp_list, min(temp_list), max(temp_list))
+        print(lst_sorted)
     except FileNotFoundError:
         print("Invalid argument")
         sys.exit(84)

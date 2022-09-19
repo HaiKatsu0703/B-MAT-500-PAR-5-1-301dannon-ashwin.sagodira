@@ -15,6 +15,7 @@ def selection_sort(lst: list[int]) -> list[int] and int:
         tmp = lst[index_min]
         lst[index_min] = lst[i]
         lst[i] = tmp
+        print("one swap")
     return lst
 
 def insertion_sort(lst):
@@ -49,6 +50,13 @@ def bubble_sort(row):
 
 def quick_sort(lst, low , high):
     # for i in range(len(lst)):
+    pi = partition(lst, min(lst), max(lst))
+    quick_sort(lst, low, pi - 1)
+    quick_sort(lst, pi + 1, high)
+
+
+
+def partition(lst, low, high):
     pivot = lst[0]
     i = low - 1
     for j in range(low, high - 1):
@@ -61,9 +69,6 @@ def quick_sort(lst, low , high):
         lst[i + 1] = lst[high]
         lst[high] = tmp
         return i + 1
-
-
-def partition():
 
 
 def merge_sort():
