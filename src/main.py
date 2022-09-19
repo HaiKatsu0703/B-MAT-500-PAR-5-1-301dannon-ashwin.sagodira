@@ -8,11 +8,16 @@
 
 import sys
 from src.error_handling import *
+from src.init_list import *
 
 def main(argv):
-    if (check_argument(len(argv), argv) == 84):
-        exit(84)
-    return 0
+    row = []
+    try:
+        error_management(len(argv), argv)
+        row = create_list(argv[1])
+    except FileNotFoundError:
+        print("Invalid argument")
+        sys.exit(84)
 
 if (__name__ == "__main__"):
     main(sys.argv)

@@ -5,7 +5,9 @@
 ## error_handling
 ##
 
-def check_argument(ac, av):
+import sys
+
+def error_management(ac, av):
     if (ac != 2):
-        return 84
+        sys.exit(84)
     return 0
