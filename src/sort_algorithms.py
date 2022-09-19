@@ -7,25 +7,46 @@
 
 
 def selection_sort(lst: list[int]) -> list[int] and int:
-    for i in lst:
+    for i in range(0, len(lst) - 1):
         index_min = i
-        for j in range(0, i):
+        for j in range(i+ 1, len(lst)):
             if lst[j] < lst[index_min]:
                 index_min = j
         tmp = lst[index_min]
         lst[index_min] = lst[i]
         lst[i] = tmp
-        # print("debug")
     return lst
 
-def insertion_sort():
-    pass
+def insertion_sort(lst):
+    for i in range(len(lst) - 1):
+        while i >= 0 and lst[i] > lst[i + 1]:
+        # if i > i + 1:
+            tmp = lst[i]
+            lst[i] = lst[i + 1]
+            lst[i + 1] = tmp
+    return lst
 
 def bubble_sort():
     pass
 
-def quick_sort():
-    pass
+def quick_sort(lst, low , high):
+    # for i in range(len(lst)):
+    pivot = lst[0]
+    i = low - 1
+    for j in range(low, high - 1):
+        if lst[j] < pivot:
+            i += 1
+            tmp = lst[i]
+            lst[i] = lst[j]
+            lst[j] = tmp
+        tmp = lst[i + 1]
+        lst[i + 1] = lst[high]
+        lst[high] = tmp
+        return i + 1
+
+
+def partition():
+
 
 def merge_sort():
     pass
