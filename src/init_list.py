@@ -38,6 +38,9 @@ def create_list(filepath):
             new += " "
     test = new.split(" ")
     for i in range (len(test)):
-        row.append(test[i])
-    check_list(row)
+        if test[i].find("."):
+            row.append(float(test[i]))
+        else:    
+            row.append(int(test[i]))
+    #check_list(row)
     return row
