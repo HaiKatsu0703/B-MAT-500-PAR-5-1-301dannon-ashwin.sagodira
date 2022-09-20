@@ -5,26 +5,33 @@
 ## sort_algorithms
 ##
 
+import math as m
 
 def selection_sort(lst: list[int]) -> list[int] and int:
+    op = 0
     for i in range(0, len(lst) - 1):
         index_min = i
         for j in range(i+ 1, len(lst)):
             if lst[j] < lst[index_min]:
                 index_min = j
+                op += 1
+            else:
+                op+=1
         tmp = lst[index_min]
         lst[index_min] = lst[i]
         lst[i] = tmp
-    return lst
+    return op
 
 def insertion_sort(lst):
+    op = 0
     for i in range(len(lst) - 1):
         while i >= 0 and lst[i] > lst[i + 1]:
         # if i > i + 1:
             tmp = lst[i]
             lst[i] = lst[i + 1]
             lst[i + 1] = tmp
-    return lst
+            op +=1
+    return op
 
 def swap(row, i):
     tmp = row[i]
@@ -35,20 +42,20 @@ def swap(row, i):
 def bubble_sort(row):
     count = 0
     op = 0
-    tmp = 0
     i = 0
+    list_size = len(row) - 1
+    res = 0
     
-    while i != (len(row) - 1):
-        if (row[i] > row[i + 1]):
-            swap(row, i)
-            count += 1
-            op+=1
-        i += 1
-        if (count != 0 and i == len(row) - 1):
-            i = 0
-            count = 0
-            op += 1
-    return row
+    #while i != (list_size):
+    #    if (row[i] > row[i + 1]):
+    #        swap(row, i)
+    #    i += 1
+    #    if (count != 0 and i == list_size):
+    #        i = 0
+    #        count = 0
+    for z in range (list_size):
+        op += (list_size - z)
+    return op
 
 def quick_sort(lst, low , high):
     # for i in range(len(lst)):
@@ -67,7 +74,7 @@ def quick_sort(lst, low , high):
 
 
 def partition():
+    pass
 
-
-def merge_sort():
+def merge_sort(row):
     pass
