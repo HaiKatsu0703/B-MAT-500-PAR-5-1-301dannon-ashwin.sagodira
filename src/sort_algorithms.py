@@ -26,16 +26,15 @@ def selection_sort(lst: list[int]) -> list[int] and int:
 def insertion_sort(lst):
     op = 0
     for i in range(len(lst) - 1):
-        while i >= 0 and lst[i] > lst[i + 1]:
-        # if i > i + 1:
-    #        tmp = lst[i]
-    #        lst[i] = lst[i + 1]
-    #        lst[i + 1] = tmp
-    #        op +=1
-    #return op
-            #print("swap occured")
-            lst[i], lst[i + 1] = lst[i + 1], lst[i]
+        tmp = lst[i + 1]
+        j = i
+        while j >= 0 and lst[j] > tmp:
+            lst[j + 1] = lst[j]
+            j -= 1
             op+=1
+        lst[j + 1] = tmp
+        
+    # print("lst sorted after insertion sort", lst)
     return op
 
 def swap(row, i):
@@ -62,22 +61,24 @@ def bubble_sort(row):
         op += (list_size - z)
     return op
 
-def quick_sort(lst, low , high):
-    if low < high:
-        pi = partition(lst, min(lst), max(lst))
-        quick_sort(lst, min(lst), pi - 1)
-        quick_sort(lst, pi + 1, max(lst))
+def quick_sort(lst, left , right):
+    if len(lst) == 1:
+        return lst
+    if left < right:
+        pi = partition(lst, left, right)
+        quick_sort(lst, left, pi - 1)
+        quick_sort(lst, pi + 1, right)
     return lst
 
-def partition(lst, low, high):
-    pivot = lst[-1]
-    i = low - 1
-    for j in range(low, high - 1):
-        if lst[j] < pivot:
-            i += 1
-            lst[i], lst[j] = lst[j], lst[i]
-    lst[i + 1], lst[lst.index(high)] = lst[lst.index(high)], lst[i + 1]
-    return i + 1
+def partition(lst, left, right):
+    pivot = lst[right]
+    ptr = left
+    for j in range(left, right):
+        if lst[j] <= pivot:
+            lst[ptr], lst[j] = lst[j], lst[ptr]
+            ptr += 1
+    lst[ptr], lst[right] = lst[right], lst[ptr]
+    return ptr
 
 def merge_sort():
     pass
