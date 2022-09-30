@@ -25,8 +25,12 @@ def check_line(file, tmp_row):
         sys.exit(84)
     return tmp_row
 
-def check_number_list(tmp_row):
-    pass
+def check_is_number(nb):
+    if str(nb).isnumeric() == False and str(nb).find('.') == False and str(nb).find('-') == False:
+        print("Not a number")
+        sys.exit(84)
+    else:
+        return 0
 
 def create_list(filepath):
     file = open(filepath)
@@ -35,6 +39,7 @@ def create_list(filepath):
     new = ""
 
     tmp_row = check_line(file, tmp_row)
+
     
     for i in range (len(tmp_row[0])):
         if tmp_row[0][i] != ' ':
@@ -42,13 +47,18 @@ def create_list(filepath):
         else:
             new += " "
     test = new.split(" ")
+
     for i in range (len(test)):
-        if test[i].find("."):
-            row.append((test[i]))
+        check_is_number(test[i])
+    row = test
     check_list(row)
-    for i in range(len(row)):
-        if row[i].find('.'):
-            row[i] = float(row[i])
-        else:
-            row[i] = int(row[i])
+    try:
+        for i in range(len(row)):
+            if row[i].find('.'):
+                row[i] = float(row[i])
+            else:
+                row[i] = int(row[i])
+    except ValueError:
+        print("Not a number")
+        sys.exit(84)
     return row
