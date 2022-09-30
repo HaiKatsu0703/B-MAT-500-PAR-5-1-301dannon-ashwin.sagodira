@@ -7,6 +7,8 @@
 
 import math as m
 
+test = []
+
 def selection_sort(lst: list[int]) -> list[int] and int:
     op = 0
     for i in range(0, len(lst) - 1):
@@ -80,5 +82,66 @@ def partition(lst, left, right):
     lst[ptr], lst[right] = lst[right], lst[ptr]
     return ptr
 
-def merge_sort():
-    pass
+def split_in_half(row):
+    left = []
+    right = []
+
+    for i in range (len(row)):
+        if i >= len(row) // 2:
+            left.append(row[i])
+        else:
+            right.append(row[i])
+    return left, right
+
+def add_to_main_list(row, pos, count, list_part):
+    while count <= len(list_part)-1:
+        row[pos] = list_part[count]
+        count += 1
+        pos += 1
+    return row, pos, count
+
+def order_list(row, pos, first, second):
+    first_count = 0
+    second_count = 0
+
+    while (second_count <= len(second) - 1) and (first_count <= len(first) - 1):
+        test.append(len(test))
+        if second[second_count] <= first[first_count]:
+            row[pos] = second[second_count]
+            second_count += 1
+        else:
+            row[pos] = first[first_count]
+            first_count += 1
+        pos += 1
+    return row, pos, first_count, second_count
+
+def merge_sort(row):
+    first = []
+    second = []
+    i = 0
+    pos = 0
+    op = 0
+
+    if len(row) >= 2:
+        first = split_in_half(row)[0]
+        second = split_in_half(row)[1]
+
+        merge_sort(first)
+        merge_sort(second)
+
+        ret = order_list(row, pos, first, second)
+        row = ret[0]
+        pos = ret[1]
+        first_count = ret[2]
+        second_count = ret[3]
+
+        ret = add_to_main_list(row, pos, first_count, first)
+        row = ret[0]
+        pos = ret[1]
+        first_count = ret[2]
+
+        ret = add_to_main_list(row, pos, second_count, second)
+        row = ret[0]
+        pos = ret[1]
+        second_count = ret[2]
+    return (len(test))
