@@ -25,19 +25,33 @@ def selection_sort(lst: list[int]) -> list[int] and int:
         #print("one swap")
     return op
 
-def insertion_sort(lst):
-    op = 0
-    for i in range(len(lst) - 1):
-        tmp = lst[i + 1]
-        j = i
-        while j >= 0 and lst[j] > tmp:
-            lst[j + 1] = lst[j]
-            j -= 1
-            op+=1
-        lst[j + 1] = tmp
+# def insertion_sort(lst):
+#     op = 0
+#     for i in range(len(lst) - 1):
+#         tmp = lst[i + 1]
+#         j = i
+#         while j >= 0 and lst[j] > tmp:
+#             lst[j + 1] = lst[j]
+#             j -= 1
+#             op+=1
+#         lst[j + 1] = tmp
         
-    # print("lst sorted after insertion sort", lst)
-    return op
+#     print("lst sorted after insertion sort", lst)
+#     return op
+
+def insertion_sort(lst):
+    cmp = 0 #variable to stock the nb of comparaisons
+
+    for i in range(1, len(lst)): #go through the list from the first elem to the last
+        tmp = i # take the value of i to tmp a temporary variable
+        while tmp > 0: # while temporary value of the index is superiror to 0
+            cmp += 1 # add 1 to the cmp counter value because a cmp is going to occur
+            if lst[tmp - 1] <= lst[tmp]: # if elem before in the list is <= to the next
+                lst[tmp - 1], lst[tmp] = lst[tmp], lst[tmp - 1] # swap them
+                tmp -= 1 # and reduce the temporary index to 1 (right to left)
+            else: # or
+                break # break the loop because the list sorted otherwise (in reverse in reality beacuse of the previous comparaisons in line 7)
+    return cmp # return not the reverse sorted list but the nb of cmp done to reverse sort
 
 def swap(row, i):
     tmp = row[i]
@@ -64,9 +78,13 @@ def bubble_sort(row):
     return op
 
 def quick_sort(lst, left , right):
+    op = 0
+
     if len(lst) == 1:
+        # print("quicksort lst at the end", lst)
         return lst
     if left < right:
+        op += 1
         pi = partition(lst, left, right)
         quick_sort(lst, left, pi - 1)
         quick_sort(lst, pi + 1, right)
