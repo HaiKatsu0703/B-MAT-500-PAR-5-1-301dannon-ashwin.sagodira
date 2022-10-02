@@ -77,28 +77,58 @@ def bubble_sort(row):
         op += (list_size - z)
     return op
 
-def quick_sort(lst, left , right):
-    op = 0
+# def quick_sort(lst, left , right):
+#     op = 0
 
-    if len(lst) == 1:
-        # print("quicksort lst at the end", lst)
-        return lst
-    if left < right:
-        op += 1
-        pi = partition(lst, left, right)
-        quick_sort(lst, left, pi - 1)
-        quick_sort(lst, pi + 1, right)
-    return lst
+#     if len(lst) == 1:
+#         # print("quicksort lst at the end", lst)
+#         return lst
+#     if left < right:
+#         op += 1
+#         pi = partition(lst, left, right)
+#         quick_sort(lst, left, pi - 1)
+#         quick_sort(lst, pi + 1, right)
+#     return lst
 
-def partition(lst, left, right):
-    pivot = lst[right]
-    ptr = left
-    for j in range(left, right):
-        if lst[j] <= pivot:
-            lst[ptr], lst[j] = lst[j], lst[ptr]
-            ptr += 1
-    lst[ptr], lst[right] = lst[right], lst[ptr]
-    return ptr
+# def partition(lst, left, right):
+#     pivot = lst[right]
+#     ptr = left
+#     for j in range(left, right):
+#         if lst[j] <= pivot:
+#             lst[ptr], lst[j] = lst[j], lst[ptr]
+#             ptr += 1
+#     lst[ptr], lst[right] = lst[right], lst[ptr]
+#     return ptr
+
+quick_sort_nb_cmp = 0
+one = 1
+
+def quick_sort(lst):
+    if len(lst) != 0: # if the list has elem in it enter the recursion function
+        return cmp_and_swap(lst) # fetch the return of the recurison function
+    else: # if the list is empty stop the recursion process
+        return lst # and return the list
+
+def cmp_and_swap(lst):
+    right_lst = [] # our right list
+    global quick_sort_nb_cmp # our index of numbers of comparaisons
+    i = one # just for simplification over multiple reference later
+    left_lst = [] # our left list
+
+    while i in range(one, len(lst)): # iterate through our list from left to right excluding the first elem to prevent infinite recursion
+        if lst[i] >= lst[0]: # if list[index] >= first elem of the list
+            right_lst.append(lst[i]) # add the list[index] to the right list
+        else: # or
+            left_lst.append(lst[i]) # add the list[index ] to the left index
+        i += one # iterate index to the next elem
+        quick_sort_nb_cmp = quick_sort_nb_cmp.__add__(one) # scrappy sway to ++ a value nor a tuple
+    ret_value = quick_sort(right_lst) # pass to the upper functions the result of the recursions (right part)
+    ret_value.append(quick_sort(left_lst))  # pass to the upper functions the result of the recursions (left part) append to the right
+    return ret_value # climb up the recursion stairs
+
+def get_quick_sort_nb_cmp(lst):
+    quick_sort(lst)
+    return quick_sort_nb_cmp
 
 def split_in_half(row):
     left = []

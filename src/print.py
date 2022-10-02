@@ -11,7 +11,7 @@ import copy
 def final_print(row):
     sel = selection_sort(copy.copy(row))
     ins = insertion_sort(copy.copy(row))
-    qui = quick_sort(copy.copy(row), 0, len(row) - 1)
+    qui = get_quick_sort_nb_cmp(copy.copy(row))
     bbl = bubble_sort(copy.copy(row))
     mer = merge_sort(copy.copy(row))
 
@@ -22,5 +22,5 @@ def final_print(row):
     print("Selection sort: " + str(sel) + " comparisons")
     print("Insertion sort: " + str(ins) + " comparisons")
     print("Bubble sort: " + str(bbl) + " comparisons")
-    print("Quicksort: " + str(4) + " comparisons")
+    print("Quicksort: " + str(qui) + " comparisons")
     print("Merge sort: " + str(mer) + " comparisons")
